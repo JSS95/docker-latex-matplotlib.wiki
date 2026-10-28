@@ -1,6 +1,6 @@
 # How to add nested figures using matplotlib + Inkscape
 
-> This document is written by Claude Code.
+> This document is written by Claude Code
 
 A common way to make a paper figure is to draw panels with matplotlib, arrange them in Inkscape with extra drawings and labels, and include the result in LaTeX. This page describes a setup in which:
 
@@ -97,8 +97,8 @@ fig.savefig("figures/A.pdf")
 ### 2. Lay out `B.svg` in Inkscape
 
 1. Set the document size to the final size of the figure, e.g. the column width or the text width of the paper.
-2. Add a layer, e.g. `guide`, and import `A.pdf` into it (**Draw** is fine, since this copy is only for the layout). Place it where the panel should go. Then **hide the layer**: hidden layers are not exported.
-3. At the **lower-left corner** of the guide copy, add a **left-aligned** text object:
+2. Add a layer, e.g. `guide`, and import `A.pdf` into it (**Draw** is fine, since this copy is only for the layout). Place it where the panel should go. Then **hide the layer**: hidden layers are not exported. Keep this layer **at the top** of the layer list: with Inkscape 1.1, a hidden layer below other layers drops everything above it from the export.
+3. On a **visible layer**, at the **lower-left corner** of the guide copy, add a **left-aligned** text object. Don't put it in the hidden layer, or it won't be exported either:
    ```
    \svgpanel{figures/A.pdf}
    ```
@@ -138,7 +138,8 @@ If your build tool tracks dependencies (e.g. make), make the paper depend on the
 | Symptom | Cause |
 |---|---|
 | `LaTeX Error: Unicode character ξ (U+03BE)` | Text imported from a PDF (or typed as Unicode) is still a text object in the SVG. Delete it or convert it to paths, and place the panel with `\svgpanel`. |
-| The panel is missing; nothing else is wrong | The placeholder uses `\includegraphics` instead of `\svgpanel`. |
+| The whole figure is empty | The hidden layer is below the other layers (seen with Inkscape 1.1). Move it to the top. |
+| The panel is missing; nothing else is wrong | The placeholder uses `\includegraphics` instead of `\svgpanel`, or it is in the hidden layer. |
 | The panel is shifted | The placeholder is not left-aligned, or not on the lower-left corner of the guide copy. |
 | Labels are too large or too small for the drawing | The SVG is included with `width=` or `scale=`, or it isn't drawn at the final size. |
 | `File ended while scanning use of \put` | A label contains `\%`. Write `%`. |
